@@ -1,17 +1,10 @@
 # riceboot
 
-[![CI](https://github.com/AtelierMizumi/riceboot/actions/workflows/ci.yml/badge.svg)](https://github.com/AtelierMizumi/riceboot/actions/workflows/ci.yml)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?logo=react)](https://react.dev/)
-[![Cloudflare Workers](https://img.shields.io/badge/Deploy-Cloudflare%20Workers-orange.svg?logo=cloudflare)](https://workers.cloudflare.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+A riced Arch Linux desktop in a browser tab, for people who have never used Linux and want to feel what an r/unixporn setup is like.
 
-A riced Arch Linux desktop in your browser — for people who have never used Linux
-and want to feel what an r/unixporn setup is like. Hyprland-style tiling, a
-waybar-style bar, a kitty-like terminal with a simulated shell, and a persistent
-home directory, all client-side.
+![Three tiled terminals: fastfetch, a Hyprland config and the help page](docs/images/desktop.jpg)
 
-Design: [`docs/superpowers/specs/2026-10-18-riceboot-design.md`](docs/superpowers/specs/2026-10-18-riceboot-design.md)
+Hyprland-style tiling, a waybar-style bar and a kitty-like terminal, all in the browser. Your home directory is still there when you come back.
 
 ## Try it
 
@@ -33,6 +26,12 @@ In the terminal: `help`, `fastfetch`, `ls -a`, `cat ~/.config/hypr/hyprland.conf
 
 Supported browsers: Chromium- and Firefox-based.
 
+## A real Linux, if you want one
+
+Each terminal can switch from the simulated `shell` to `linux`: Alpine running in the page through [v86](https://github.com/copy/v86), with Python, git and Neovim. Changes survive a reload. It has no network.
+
+The disk image is not published yet, so build it first with `pnpm vm:build`.
+
 ## Checks
 
 ```bash
@@ -52,3 +51,5 @@ pnpm run deploy
 CI deploys `main` automatically once the repo has `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` secrets. `public/_headers` sets COOP/COEP for
 cross-origin isolation.
+
+The design is described in [`docs/superpowers/specs/`](docs/superpowers/specs/2026-10-18-riceboot-design.md).
